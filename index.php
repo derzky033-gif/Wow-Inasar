@@ -12,6 +12,34 @@ $base = baseUrl();
     <title>Self-Ordering Kiosk | WOW Inasal</title>
     <link rel="stylesheet" href="<?= htmlspecialchars(baseUrl('assets/css/style.css')) ?>">
 </head>
+
+<script>
+(function () {
+    const IDLE_MS = 30000;
+    const EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'touchmove', 'scroll', 'click'];
+    let lastActivity = Date.now();
+
+    function resetTimer() {
+        lastActivity = Date.now();
+    }
+
+    EVENTS.forEach(function (eventName) {
+        document.addEventListener(eventName, resetTimer, true);
+    });
+
+    setInterval(function () {
+        if (Date.now() - lastActivity < IDLE_MS) {
+            return;
+        }
+
+        const cartIsEmpty = document.body.innerText.indexOf('No items selected yet') !== -1;
+        if (cartIsEmpty) {
+            window.location.href = 'landing.php';
+        }
+    }, 1000);
+})();
+</script>
+
 <body>
     <header class="topbar">
         <div class="topbar-brand">

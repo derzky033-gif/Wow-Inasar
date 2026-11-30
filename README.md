@@ -6,6 +6,7 @@ BASAHIN MO NA NGA LANG ANG BUONG PAPERS KAPAGOD E
 ## Features
 
 - **Customer Self-Ordering Kiosk:** Dine-In or Take-Out selection, category tabs, search, cart management, and order confirmation with automatic queue number assignment.
+- **Landing Page (`landing.php`):** Welcome page with an Order Now button that opens the kiosk. The kiosk automatically returns to the landing page after 30 seconds of inactivity when the cart is empty.
 - **Cashier Counter:** Pending order queue with Cancel and Payment confirmation (Cash or E-Wallet), plus daily, weekly, and monthly sales summary and a paid transaction log.
 - **E-Wallet / GCash Settings:** Owner account details and QR code shown on the cashier screen when e-wallet payment is selected.
 - **Kitchen Display System:** Paid orders appear on the board with Prepare, Cooking, and Ready & Ring columns, plus a bell with audio chime.
@@ -35,6 +36,7 @@ WOW-INASAR/
 ├── kitchen/       
 ├── uploads/     
 ├── index.php       
+├── landing.php     
 ├── login.php      
 ├── queue.php       
 └── ROADMAP.md      
@@ -65,6 +67,7 @@ WOW-INASAR/
 
 | Page | Local Link | PINAG IBA KO PARA HINDI MA ACCESS NG CUSTOMER ANG LOGIN
 |---|---|
+| Landing Page | http://localhost/WOW-INASAR/landing.php |
 | Customer Kiosk | http://localhost/WOW-INASAR/ |
 | Staff Login | http://localhost/WOW-INASAR/login.php |
 | Cashier Counter | http://localhost/WOW-INASAR/cashier/ |
@@ -99,7 +102,7 @@ http://192.168.1.25/WOW-INASAR/
 
 ## Development Status
 
-The system is currently at the **50% milestone** (Phase 1 completed). Completed features include the database and RBAC, customer kiosk, cashier counter, kitchen display, public queue monitor, and admin dashboard with menu management.
+The system is currently at the **50% milestone** (Phase 1 completed). Completed features include the database and RBAC, customer kiosk, landing page, cashier counter, kitchen display, public queue monitor, and admin dashboard with menu management.
 
 Planned features for the final 100% release include automatic ingredient deduction with recipe mapping, staff account management and activity logs, printable and exportable reports, kiosk add-ons and customization, dynamic waiting time estimates, and thermal printer calibration. See [ROADMAP.md](ROADMAP.md) for details.
 
@@ -109,6 +112,7 @@ Planned features for the final 100% release include automatic ingredient deducti
 - **HTTP 500 or blank page:** Check the Apache error log in the XAMPP control panel.
 - **Menu not loading on the kiosk:** Open `http://localhost/WOW-INASAR/api/menu.php` in the browser. It should return JSON with `"ok":true`.
 - **Images or QR code not uploading:** Make sure the `uploads/menu` and `uploads/qr` folders are writable.
+- **Kiosk goes back to the landing page by itself:** This is normal. It happens after 30 seconds without any touch, click, or scroll when the cart is empty. To change the time, edit `IDLE_MS` in the script at the bottom of `index.php`.
 
 ## Author
 

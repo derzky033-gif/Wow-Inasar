@@ -1,6 +1,7 @@
 # WOW Inasal Kiosk Ordering, Queue Management, and Inventory System
 
 A self-service kiosk ordering and queue management system for Eve's Food House - WOW Inasal. Customers order on a touchscreen kiosk, the cashier confirms payment, the kitchen prepares the order, and customers track their queue number on a public monitor.
+BASAHIN MO NA NGA LANG ANG BUONG PAPERS KAPAGOD E
 
 ## Features
 

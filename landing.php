@@ -79,7 +79,7 @@ a{text-decoration:none;color:inherit}
 <a href="index.php" class="cta"><i class="fa-solid fa-utensils"></i> Order Now</a>
 </div>
 <div class="hero-card">
-<h3>Mga Popular na Meal</h3>
+<h3>Popular Meals</h3>
 <div class="hc-row"><span>Wow Chicken Inasal</span><b>₱160</b></div>
 <div class="hc-row"><span>Wow Liempo Inasal</span><b>₱180</b></div>
 <div class="hc-row"><span>Buy 1 Take 1 Chicken Inasal</span><b>₱260</b></div>

@@ -25,13 +25,13 @@ A web-based Point of Sale (POS) and inventory management system for MGS Auto Sup
 
 ```
 AutoSupply/
-├── admin/          # Dashboard, POS, Products, and Users pages
-├── api/            # PHP backend endpoints (auth, products, sales, users, dashboard)
-├── assets/         # CSS, JavaScript, and images
-├── config/         # Database connection, helper functions, and schema.sql
-├── pages/          # Login page
-├── index.html      # Public landing page
-└── ROADMAP.md      # Project progress and remaining roadmap
+├── admin/          
+├── api/            
+├── assets/         
+├── config/     
+├── pages/          
+├── index.html      
+└── ROADMAP.md     
 ```
 
 ## Requirements
@@ -71,9 +71,9 @@ AutoSupply/
 
 | Role | Username | Password | Full Name |
 |---|---|---|---|
-| Admin | `admin` | `[ilagay ang password]` | System Administrator |
-| Cashier | `cashier1` | `[ilagay ang password]` | Maria Santos |
-| Inventory Manager | `inventory1` | `[ilagay ang password]` | Juan Reyes |
+| Admin | `admin` | `Admin@WowInasal2026` | System Administrator |
+| Cashier | `cashier1` | `[Cashier@WowInasal2026]` | Pepito  |
+| Inventory Manager | `inventory1` | `[Kitchen@WowInasal2026]` | Albert |
 
 > **Note:** Change these default passwords before using the system in production.
 

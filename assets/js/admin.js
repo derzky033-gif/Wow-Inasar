@@ -34,6 +34,19 @@
         });
     });
 
+    const lowStockCard = document.getElementById('low-stock-card');
+    const stockPopup = document.getElementById('stock-alarm-popup');
+    const stockAlarmList = document.getElementById('stock-alarm-list');
+    let lowStockSignature = null;
+
+    document.getElementById('stock-alarm-close').addEventListener('click', () => stockPopup.classList.remove('open'));
+    document.getElementById('stock-alarm-dismiss').addEventListener('click', () => stockPopup.classList.remove('open'));
+    stockPopup.addEventListener('click', (e) => {
+        if (e.target === stockPopup) {
+            stockPopup.classList.remove('open');
+        }
+    });
+
     async function loadDashboard() {
         try {
             const [salesData, invData] = await Promise.all([
@@ -49,9 +62,75 @@
             document.getElementById('adm-monthly').textContent = WowApp.formatPeso(s.monthly_income);
             document.getElementById('adm-monthly-cnt').textContent = `${s.monthly_orders} orders`;
 
-            document.getElementById('adm-low-stock').textContent = String(invData.low_stock_count);
-            document.getElementById('adm-total-ing').textContent = `${invData.total_count} tracked ingredients`;
-            renderInventory(invData.items || []);
+            applyInventory(invData);
+        } catch (err) {
+        }
+    }
+
+    async function refreshInventoryAlarm() {
+        try {
+            const invData = await WowApp.request(`${base}/api/inventory.php`);
+            applyInventory(invData);
+        } catch (err) {
+        }
+    }
+
+    function applyInventory(invData) {
+        const items = invData.items || [];
+        document.getElementById('adm-low-stock').textContent = String(invData.low_stock_count);
+        document.getElementById('adm-total-ing').textContent = `${invData.total_count} tracked ingredients`;
+        renderInventory(items);
+        updateLowStockAlarm(items);
+    }
+
+    function updateLowStockAlarm(items) {
+        const lowItems = items.filter((i) => Number(i.is_low_stock) === 1);
+        lowStockCard.classList.toggle('alarm-active', lowItems.length > 0);
+
+        if (lowItems.length === 0) {
+            lowStockSignature = null;
+            stockPopup.classList.remove('open');
+            return;
+        }
+
+        const signature = lowItems.map((i) => `${i.id}:${i.stock_qty}`).join('|');
+        if (signature !== lowStockSignature) {
+            lowStockSignature = signature;
+            openStockPopup(lowItems);
+        }
+    }
+
+    function openStockPopup(lowItems) {
+        stockAlarmList.innerHTML = lowItems.map((i) => `
+            <li>
+                <strong>${WowApp.escapeHtml(i.name)}</strong>
+                <span>${Number(i.stock_qty).toFixed(2)} / ${Number(i.min_stock_qty).toFixed(2)} ${WowApp.escapeHtml(i.unit)}</span>
+            </li>
+        `).join('');
+        stockPopup.classList.add('open');
+        playAlarmBeep();
+    }
+
+    function playAlarmBeep() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) {
+                return;
+            }
+            const ctx = new AudioCtx();
+            const now = ctx.currentTime;
+            [0, 0.35, 0.7].forEach((offset) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(880, now + offset);
+                gain.gain.setValueAtTime(0.12, now + offset);
+                gain.gain.setValueAtTime(0, now + offset + 0.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.22);
+            });
         } catch (err) {
         }
     }
@@ -124,13 +203,13 @@
         invBody.innerHTML = items.map((i) => {
             const low = Number(i.is_low_stock) === 1;
             return `
-                <tr>
+                <tr class="${low ? 'row-low' : ''}">
                     <td><strong>${WowApp.escapeHtml(i.name)}</strong></td>
                     <td>${WowApp.escapeHtml(i.unit)}</td>
                     <td>${Number(i.stock_qty).toFixed(2)}</td>
                     <td>${Number(i.min_stock_qty).toFixed(2)}</td>
                     <td>
-                        <span class="badge ${low ? 'badge-danger' : 'badge-success'}">
+                        <span class="badge ${low ? 'badge-danger badge-low-blink' : 'badge-success'}">
                             ${low ? 'Low Stock' : 'In Stock'}
                         </span>
                     </td>
@@ -259,6 +338,7 @@
     });
 
     loadDashboard();
+    setInterval(refreshInventoryAlarm, 60000);
     loadMenu();
     loadEwalletSettings();
 })();

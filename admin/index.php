@@ -50,7 +50,7 @@ $base = baseUrl();
                 <div class="stat-value" id="adm-monthly">₱0.00</div>
                 <div class="stat-sub" id="adm-monthly-cnt">0 orders</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card" id="low-stock-card">
                 <div class="stat-label">Low Stock Alerts</div>
                 <div class="stat-value" id="adm-low-stock">0</div>
                 <div class="stat-sub" id="adm-total-ing">0 tracked ingredients</div>
@@ -201,6 +201,23 @@ $base = baseUrl();
                     <button type="submit" class="btn btn-primary btn-block" id="btn-save-menu">Save Menu Item</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="stock-alarm-popup">
+        <div class="modal-box stock-alarm-box">
+            <div class="modal-header">
+                <div class="stock-alarm-head">
+                    <span class="stock-alarm-icon">!</span>
+                    <h2>Low Stock Alert</h2>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="stock-alarm-close">Close</button>
+            </div>
+            <p class="stock-alarm-text">The following ingredients have reached or dropped below their minimum threshold.</p>
+            <ul class="stock-alarm-list" id="stock-alarm-list"></ul>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-danger btn-block" id="stock-alarm-dismiss">Dismiss</button>
+            </div>
         </div>
     </div>
 

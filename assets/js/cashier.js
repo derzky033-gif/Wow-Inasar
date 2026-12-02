@@ -22,8 +22,6 @@
     const ewalletConfirmedCb = document.getElementById('ewallet-confirmed');
     const payReference = document.getElementById('pay-reference');
 
-    let ewalletSettings = null;
-
     let currentTotal = 0;
 
     function showNotice(msg, type = 'success') {
@@ -156,14 +154,10 @@
     }
 
     async function loadEwalletQr() {
-        if (ewalletSettings) {
-            renderEwalletPanel(ewalletSettings);
-            return;
-        }
+        ewalletQrPanel.innerHTML = '<p style="color:#6b7280; text-align:center;">Loading E-Wallet QR...</p>';
         try {
-            const data = await WowApp.request(`${base}/api/settings.php`);
-            ewalletSettings = data.settings;
-            renderEwalletPanel(ewalletSettings);
+            const data = await WowApp.request(`${base}/api/settings.php?t=${Date.now()}`, { cache: 'no-store' });
+            renderEwalletPanel(data.settings);
         } catch (err) {
             ewalletQrPanel.innerHTML = '<p style="color:#991b1b; text-align:center;">Failed to load E-Wallet settings. Set them up in Admin panel.</p>';
         }
@@ -175,12 +169,9 @@
             return;
         }
 
-        let qrHtml = '';
-        if (s.qr_image_path) {
-            qrHtml = `<img src="${base}/${WowApp.escapeHtml(s.qr_image_path)}" alt="QR Code" style="max-width:220px; margin:0 auto; border-radius:8px; border:2px solid #e5e7eb;">`;
-        } else {
-            qrHtml = '<p style="color:#6b7280; font-size:0.85rem;">No QR code image uploaded (admin can upload in settings)</p>';
-        }
+        const qrHtml = s.qr_image_path
+            ? `<img class="ewallet-qr-img" src="${base}/${WowApp.escapeHtml(s.qr_image_path)}?v=${Date.now()}" alt="QR Code" style="display:block; max-width:220px; width:100%; margin:0 auto; border-radius:8px; border:2px solid #e5e7eb;">`
+            : '<p style="color:#6b7280; font-size:0.85rem;">No QR code image uploaded (admin can upload in settings)</p>';
 
         ewalletQrPanel.innerHTML = `
             <div style="text-align:center;">
@@ -191,6 +182,16 @@
                 <div style="font-size:0.82rem; color:#6b7280; margin-top:0.35rem;">Customer scans QR or sends to above number</div>
             </div>
         `;
+
+        const img = ewalletQrPanel.querySelector('.ewallet-qr-img');
+        if (img) {
+            img.addEventListener('error', () => {
+                const msg = document.createElement('p');
+                msg.style.cssText = 'color:#991b1b; font-size:0.85rem;';
+                msg.textContent = 'QR image file not found on server. Re-upload it in Admin > E-Wallet Settings.';
+                img.replaceWith(msg);
+            });
+        }
     }
 
     ewalletConfirmedCb.addEventListener('change', () => {

@@ -1,9 +1,9 @@
 # WOW Inasal Kiosk Ordering, Queue Management, and Inventory System
 
-## Phase 1: Core Executable System (50% Milestone - Completed)
+## Phase 1: 50% Completed
 
 1. Database and Configuration
-   - Normalized MySQL/MariaDB schema (`users`, `categories`, `menu_items`, `ingredients`, `menu_ingredients`, `orders`, `order_items`)
+   - Normalized MySQL/MariaDB schema (`users`, `categories`, `menu_items`, `ingredients`, `menu_ingredients`, `orders`, `order_items`, `payment_settings`)
    - Auto-bootstrap database setup and initial WOW Inasal menu and staff seeding
 2. Role-Based Access Control (RBAC)
    - Session-based authentication with bcrypt password hashing
@@ -14,6 +14,7 @@
    - Automatic receipt generation with thermal-ready print layout and queue number assignment
 4. Cashier Counter and Sales Summary (`cashier/index.php`)
    - Pending kiosk order queue with Cancel and Payment confirmation (Cash / E-Wallet)
+   - E-Wallet payment screen showing the owner account details and the QR code uploaded by the admin
    - Paid orders forwarded automatically to Kitchen queue
    - Daily, Weekly, and Monthly income summary and paid transaction log
 5. Kitchen Display System (`kitchen/index.php`)
@@ -23,17 +24,21 @@
 6. Public Queue Monitor (`queue.php`)
    - Real-time Preparing/Cooking and Ready for Pickup display
 7. Admin Dashboard (`admin/index.php`)
-   - Sales overview and low-stock alert counter
+   - Sales overview and low-stock alert card
+   - Low-stock alarm: blinking Low Stock Alerts card, blinking status badges on low items, and a popup listing the low ingredients, refreshed every 60 seconds
    - Menu CRUD (Insert, Update, Delete) with admin-only image upload and auto-fit card framing
    - Read-only ingredient stock monitoring table
+   - Owner E-Wallet / GCash settings with QR code image upload
 
 ---
 
-## Phase 2: Remaining Modules for Final 100% Release
+## Phase 2: estimated of 100% 
 
 1. Automatic Inventory Deduction and Stock Management
    - Recipe mapping UI linking each menu item to `menu_ingredients`
    - Automatic ingredient quantity deduction upon order payment confirmation
+   - Stock validation when an order is placed, so orders above the available stock are rejected
+   - Kiosk out-of-stock handling: sold-out items are marked and cannot be added, and quantities are capped at the available stock
    - Admin CRUD for adding, restocking, and adjusting ingredients with stock movement logs
 2. Staff Account Management and Activity Logs
    - Admin UI for creating, updating, disabling, and resetting passwords of Cashier and Kitchen accounts
